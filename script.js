@@ -171,6 +171,7 @@ const hootResponses = [
   "procrastination detected, aborting task",
   "error 418: i'm a little parrot, short and stout",
   "warning: snack reserves critically low on neptune",
+  "error 1984: stowp the cmds! Hoot does what it wants!",
   "segmentation fault (core dumped into cake)",
   "hoot hoot. no further thoughts available today.",
   "task failed successfully. go eat something :3",
@@ -194,7 +195,7 @@ function pickRandomLines(pool, count) {
 }
 
 hootInput?.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter') return;
+  if (e.key !== 'Enter' || e.isComposing) return; // hopefully this works
 
   const raw = hootInput.value;
   const trimmed = raw.trim();
@@ -213,9 +214,8 @@ hootInput?.addEventListener('keydown', (e) => {
     return;
   }
 
-  const lineCount = Math.floor(Math.random() * 2) + 1; // prints 1 or 2 lines per Enter
-  const chosen = pickRandomLines(hootResponses, lineCount);
-  chosen.forEach(msg => appendHootLine(msg, 'reply'));
+  const [msg] = pickRandomLines(hootResponses, 1);
+  appendHootLine(msg, 'reply');
 });
 
 // ===== CONFETTI =====
