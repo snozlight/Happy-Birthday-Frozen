@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Frozen!!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== LAYER 1: GATE ===== -->
+  <section id="gate" class="layer active">
+    <div class="gate-box">
+      <h1>Are you the one & only glamourous chief Parrot of the Council of Parrots?</h1>
+      <button id="yesBtn">Yes, it's me! You've gotten it right, peasant</button>
+      <button id="noBtn"><i>no, I'm not (⁠个⁠_⁠个⁠)</i></button>
+    </div>
+  </section>
+
+  <!-- ===== LAYER 1b: THE "NO" PAGE ===== -->
+  <section id="noPage" class="layer">
+    <div class="no-box">
+      <p>Nothing for you here :D</p>
+      <img src="pfps/kucing-scuba-scuba-cat.gif" alt="silly_cat" class="silly-gif" />
+      <button id="backBtn">← go back</button>
+    </div>
+  </section>
+
+  <!-- ===== LAYER 2: MAIN PAGE ===== -->
+  <section id="main" class="layer">
+
+    <!-- confetti canvas -->
+    <canvas id="confetti"></canvas>
+
+    <!-- music (hidden controls; started by the gate click) -->
+    <audio id="bgMusic" loop>
+      <source src="Kawaii Happy Birthday Song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <header class="main-header">
+      <h1>Happy Birthday, Frozen!!</h1>
+      <p class="subtitle"><i>Awesome Princess of Neptune</i></p>
+    </header>
+
+    <!-- dancing animation (i've no idea if i should even keep this lmao)-->
+    <div class="dance-wrap">
+      <img src="200w.webp" alt="dancing celebration" class="dance" />
+    </div>
+
+    <!-- ===== INTERACTIVE CAKE SECTION ===== -->
+    <div class="cake-section" id="cakeSection">
+      <p class="cake-prompt" id="cakePrompt">Make a wish & click the candles to blow them out! :3 </p>
+
+      <div class="cake-container" id="cakeContainer" title="Click to blow out candles or cut the cake!">
+        <div class="candles" id="candlesRow">
+          <div class="candle" data-index="0"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle" data-index="1"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle" data-index="2"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle" data-index="3"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle" data-index="4"><div class="flame"></div><div class="smoke"></div></div>
+        </div>
+
+        <div class="cake" id="cakeBody">
+          <div class="cake-left">
+            <div class="icing"></div>
+            <div class="layer-top"></div>
+            <div class="layer-bottom"></div>
+          </div>
+          <div class="cake-right">
+            <div class="icing"></div>
+            <div class="layer-top"></div>
+            <div class="layer-bottom"></div>
+          </div>
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <button id="cutCakeBtn" class="cut-btn hidden">Now don't wait for coffee, cut the cake!</button>
+    </div>
+
+    <!-- ===== CAROUSEL OF WISHES (HIDDEN UNTIL CELEBRATION) ===== -->
+    <div class="wishes-wrapper hidden-wishes" id="wishesWrapper">
+      <h2 id="carouselHeading" class="carousel-heading">Good Wishes from earthlings and other steller beings from afar:</h2>
+      <div class="carousel" role="region" aria-labelledby="carouselHeading">
+        <button class="carousel-btn prev" id="prevBtn">‹</button>
+        <div class="carousel-track" id="carouselTrack">
+          <!-- cards injected by JS -->
+        </div>
+        <button class="carousel-btn next" id="nextBtn">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <!-- ===== HOOT SHELL TERMINAL ===== -->
+    <section class="hoot-shell-section" aria-label="Hoot Shell">
+      <div class="hoot-terminal" id="hootTerminal">
+        <div class="hoot-topbar">
+          <img src="pfps/frozen4917.png" alt="Discord pfp" class="discord-pfp discord-pfp--float discord-pfp--top-right discord-pfp--tilt-right" />
+          <div class="hoot-dots" aria-hidden="true">
+            <span class="hoot-dot red"></span>
+            <span class="hoot-dot yellow"></span>
+            <span class="hoot-dot green"></span>
+          </div>
+          <span class="hoot-title">Hoot Shell v0-0.42 — Goofix TTY</span>
+        </div>
+        <div class="hoot-output" id="hootOutput">
+          <div class="hoot-line system">Welcome to Hoot Shell. Type anything and press Enter... (type "clear" to wipe)</div>
+        </div>
+        <div class="hoot-input-row">
+          <label for="hootInput" class="hoot-prompt">Frozen@neptune:~$</label>
+          <input
+            type="text"
+            id="hootInput"
+            class="hoot-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="enter a super serious command..."
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- badges -->
+    <footer class="badges">
+      <span class="badge">🦜 Council of Parrots Certified</span>
+      <span class="badge">Powered by: 100% goofy code and pasteurised elf blood</span>
+    </footer>
+
+    <div class="bottom-line">Sneezing_Snoz</div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
