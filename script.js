@@ -171,7 +171,6 @@ const hootResponses = [
   "procrastination detected, aborting task",
   "error 418: i'm a little parrot, short and stout",
   "warning: snack reserves critically low on neptune",
-  "error 1984: stowp the cmds- Hoot does what it wants!",
   "segmentation fault (core dumped into cake)",
   "hoot hoot. no further thoughts available today.",
   "task failed successfully. go eat something :3",
